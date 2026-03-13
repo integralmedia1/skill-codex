@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skill-codex",
+  "description": "Marketplace for the skill-codex plugin, enabling Claude Code to delegate tasks to OpenAI Codex CLI",
+  "owner": {
+    "name": "integralmedia1",
+    "url": "https://github.com/integralmedia1"
+  },
+  "plugins": [
+    {
+      "name": "skill-codex",
+      "source": "./plugins/skill-codex",
+      "description": "Delegate prompts to OpenAI Codex CLI for code analysis, refactoring, code review, and automated editing",
+      "version": "1.1.0",
+      "category": "development",
+      "homepage": "https://github.com/integralmedia1/skill-codex",
+      "tags": [
+        "skill",
+        "codex",
+        "openai",
+        "automation",
+        "code-review"
+      ]
+    }
+  ]
+}
