@@ -26,8 +26,9 @@ description: Use when the user asks to run Codex CLI (codex exec, codex resume) 
    ```bash
    printf '%s' "Your prompt with 'quotes' and $pecial chars" | codex exec -m <MODEL> -c model_reasoning_effort="high" --sandbox read-only --skip-git-repo-check 2>/dev/null
    ```
-7. Run the command, capture stdout/stderr (filtered as appropriate), and summarize the outcome for the user.
-8. **After Codex completes**, inform the user: "You can resume this Codex session at any time by saying 'codex resume' or asking me to continue with additional analysis or changes."
+7. **Always use `run_in_background: true`** on the Bash tool when running `codex exec`. Codex tasks routinely take 5-15+ minutes. Do NOT use shell `&` or inline waiting. The system will notify you automatically when the command completes. Continue with independent work while waiting, but do NOT skip the Codex results — they are load-bearing.
+8. Run the command, capture stdout/stderr (filtered as appropriate), and summarize the outcome for the user.
+9. **After Codex completes**, inform the user: "You can resume this Codex session at any time by saying 'codex resume' or asking me to continue with additional analysis or changes."
 
 ### Quick Reference
 | Use case | Sandbox mode | Key flags |
